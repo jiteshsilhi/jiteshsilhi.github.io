@@ -27,7 +27,7 @@ Replace the résumé by overwriting `public/Jitesh_Silhi_Resume.pdf`.
 ```
 src/
   app/            layout, page, metadata routes (icon, OG image, sitemap, robots), globals.css (design tokens)
-  components/     shared UI (nav, theme toggle, reveal, background pattern, …)
+  components/     shared UI (nav, theme toggle, reveal, background dots, …)
     sections/     hero, about, experience, projects, tech-stack, contact
   data/site.ts    all content
 ```
