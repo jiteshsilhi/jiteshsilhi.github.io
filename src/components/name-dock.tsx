@@ -20,7 +20,11 @@ type Metrics = {
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const ease = (t: number) => t * t * (3 - 2 * t);
+// Mostly linear so the motion tracks the scroll wheel; a light ease softens the two ends.
+const ease = (t: number) => 0.6 * t + 0.4 * (t * t * (3 - 2 * t));
+// The name travels over this many times the raw distance to the header, so it moves slower than the page.
+// Keep this low enough that the name stays above the tagline as the tagline scrolls up.
+const TRAVEL = 1.6;
 
 function measure(src: HTMLElement, dst: HTMLElement): Metrics {
   const hs = getComputedStyle(src.parentElement as HTMLElement);
@@ -71,13 +75,14 @@ export function NameDock() {
       frame = 0;
       if (!m) return;
       const s = window.scrollY;
-      const progress = clamp(s / Math.max(1, m.y0 - m.y1));
+      const distance = Math.max(1, m.y0 - m.y1);
+      const progress = clamp(s / (distance * TRAVEL));
 
       if (reduce.matches) {
         // No travelling copy: the logo appears once the hero name has scrolled under the header.
         src.style.visibility = "visible";
         fixed.style.visibility = "hidden";
-        dst.style.visibility = progress >= 1 ? "visible" : "hidden";
+        dst.style.visibility = s >= distance ? "visible" : "hidden";
         return;
       }
 
@@ -91,7 +96,7 @@ export function NameDock() {
       fixed.style.fontSize = `${lerp(m.fs0, m.fs1, e)}px`;
       fixed.style.letterSpacing = `${lerp(m.ls0, m.ls1, e)}em`;
       fixed.style.lineHeight = `${lerp(m.lh0, m.lh1, e)}`;
-      fixed.style.transform = `translate3d(${lerp(m.x0, m.x1, e)}px, ${m.y0 - s}px, 0)`;
+      fixed.style.transform = `translate3d(${lerp(m.x0, m.x1, e)}px, ${lerp(m.y0, m.y1, e)}px, 0)`;
     };
 
     const compute = () => {
