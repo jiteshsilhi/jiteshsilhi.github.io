@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { BackgroundDots } from "@/components/background-dots";
+import { BackgroundNetwork } from "@/components/background-network";
 import { MotionProvider } from "@/components/motion-provider";
 import { Nav } from "@/components/nav";
 import { site } from "@/data/site";
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionProvider>
-          <BackgroundDots />
+          <BackgroundNetwork />
           <Nav />
           {children}
         </MotionProvider>
