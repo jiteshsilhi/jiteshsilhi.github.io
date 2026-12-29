@@ -34,7 +34,7 @@ export function Hero() {
           variants={rise}
           className="flex items-center justify-between font-mono text-label uppercase text-faint"
         >
-          <span>{site.title}</span>
+          <span data-dock-src="role">{site.title}</span>
           <span className="hidden sm:inline">
             {site.location.split(",")[0]} · <LocalTime />
           </span>
@@ -43,7 +43,7 @@ export function Hero() {
         <div className="flex flex-1 flex-col justify-center py-10 md:py-12">
           <h1 id="hero-title" className="font-medium text-fg text-display">
             <span className="sr-only">{site.name}</span>
-            <span data-dock-src aria-hidden className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
+            <span data-dock-src="name" aria-hidden className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <m.span variants={mask} className="block">
                 {site.name}
                 <span className="text-accent">.</span>

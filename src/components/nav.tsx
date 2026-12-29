@@ -57,17 +57,25 @@ export function Nav() {
       )}
     >
       <div className="container-fluid flex h-16 items-center justify-between">
-        <a
-          href="#top"
-          className="text-[0.9375rem] font-medium tracking-[-0.02em] text-fg"
-          aria-label={`${site.name} — back to top`}
-          onClick={() => setOpen(false)}
-        >
-          <span data-dock-dst className="invisible block whitespace-nowrap leading-none">
-            {site.name}
-            <span className="text-accent">.</span>
+        <div className="flex items-center gap-4">
+          <a
+            href="#top"
+            className="text-[0.9375rem] font-medium tracking-[-0.02em] text-fg"
+            aria-label={`${site.name} — back to top`}
+            onClick={() => setOpen(false)}
+          >
+            <span data-dock-dst="name" className="invisible block whitespace-nowrap leading-none">
+              {site.name}
+              <span className="text-accent">.</span>
+            </span>
+          </a>
+          <span
+            data-dock-dst="role" aria-hidden
+            className="invisible hidden whitespace-nowrap font-mono text-[0.6875rem] uppercase leading-none tracking-[0.08em] text-faint sm:block"
+          >
+            {site.title}
           </span>
-        </a>
+        </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (
