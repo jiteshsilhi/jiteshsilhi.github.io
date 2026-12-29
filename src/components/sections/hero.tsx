@@ -43,14 +43,10 @@ export function Hero() {
         <div className="flex flex-1 flex-col justify-center py-10 md:py-12">
           <h1 id="hero-title" className="font-medium text-fg text-display">
             <span className="sr-only">{site.name}</span>
-            <span aria-hidden className="block overflow-hidden pb-[0.06em]">
+            <span data-dock-src aria-hidden className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <m.span variants={mask} className="block">
-                Jitesh
-              </m.span>
-            </span>
-            <span aria-hidden className="block overflow-hidden pb-[0.06em]">
-              <m.span variants={mask} className="block">
-                Silhi<span className="text-accent">.</span>
+                {site.name}
+                <span className="text-accent">.</span>
               </m.span>
             </span>
           </h1>

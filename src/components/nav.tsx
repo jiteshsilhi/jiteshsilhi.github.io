@@ -63,8 +63,10 @@ export function Nav() {
           aria-label={`${site.name} — back to top`}
           onClick={() => setOpen(false)}
         >
-          {site.name}
-          <span className="text-accent">.</span>
+          <span data-dock-dst className="invisible block whitespace-nowrap leading-none">
+            {site.name}
+            <span className="text-accent">.</span>
+          </span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

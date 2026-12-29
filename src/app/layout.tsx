@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { BackgroundNetwork } from "@/components/background-network";
 import { MotionProvider } from "@/components/motion-provider";
 import { Nav } from "@/components/nav";
+import { NameDock } from "@/components/name-dock";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <BackgroundNetwork />
           <Nav />
+          <NameDock />
           {children}
         </MotionProvider>
       </body>
