@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design system
+ * -------------------------------------------------------------
+ * Type    Geist Sans for everything that is read, Geist Mono for
+ *         everything that is *labelled* (indices, dates, metadata).
+ *         Display sizes use tight tracking; mono labels are tracked out.
+ * Space   4px base. Sections breathe at 112px (mobile) / 160px (desktop).
+ *         Content sits on a 12-column grid; a sticky 3-col label rail
+ *         carries section indices.
+ * Colour  Warm paper / warm ink neutrals plus ONE accent (ember),
+ *         used only for the signature period, focus, selection and
+ *         small state changes. Never for large fills.
+ * Depth   No shadows, no glass. Hierarchy comes from hairline rules,
+ *         tone shifts and type scale.
+ * Motion  One easing curve (expo-out), 0.6–0.8s for reveals, 150–250ms
+ *         for hover. Everything is disabled under reduced motion.
+ */
+
+:root {
+  --bg: #faf9f6;
+  --bg-raised: #ffffff;
+  --fg: #161615;
+  --muted: #5c5b57;
+  --faint: #76746e;
+  --line: rgb(22 22 21 / 0.1);
+  --line-strong: rgb(22 22 21 / 0.22);
+  --accent: #b8431f;
+  --accent-fg: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111113;
+  --bg-raised: #18181b;
+  --fg: #ecece8;
+  --muted: #a3a29c;
+  --faint: #8b8a85;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --accent: #f08a5d;
+  --accent-fg: #111113;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --text-display: clamp(4rem, min(24vw, 23svh), 17rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.06em;
+  --text-title: clamp(1.875rem, 4.4vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  /* Fluid root: 16px up to ~1440px wide, then scales smoothly to 24px on very large displays.
+     Everything is rem-based, so spacing, type and the container all scale together. */
+  font-size: clamp(16px, 0.5vw + 8.8px, 24px);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* Full-bleed fluid container: generous gutters that grow with the viewport. */
+@utility container-fluid {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4.5vw, 5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Background lattice: crosshair marks cut from a 3.5rem tile.
+   --pat is barely-there; --pat-hi is revealed only around the pointer. */
+.bg-pattern {
+  --tile: 3.5rem;
+  --pat: color-mix(in srgb, var(--fg) 7%, transparent);
+  --pat-hi: color-mix(in srgb, var(--fg) 30%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-pattern__layer {
+  position: absolute;
+  inset: calc(var(--tile) * -2);
+  will-change: transform;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 22v12M22 28h12' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 22v12M22 28h12' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-size: var(--tile) var(--tile);
+  mask-size: var(--tile) var(--tile);
+}
+.bg-pattern__layer--base {
+  background: var(--pat);
+}
+.bg-pattern__layer--hi {
+  background: var(--pat-hi);
+}
+.bg-pattern__light {
+  --mx: 50vw;
+  --my: 40vh;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  -webkit-mask-image: radial-gradient(
+    circle clamp(10rem, 22vmax, 24rem) at var(--mx) var(--my),
+    #000,
+    transparent
+  );
+  mask-image: radial-gradient(
+    circle clamp(10rem, 22vmax, 24rem) at var(--mx) var(--my),
+    #000,
+    transparent
+  );
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Smooth theme change: applied briefly by the toggle, never permanently */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    fill 0.35s ease !important;
+}
+
+/* Slim, quiet scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
