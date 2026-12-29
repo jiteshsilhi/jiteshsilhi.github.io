@@ -121,7 +121,14 @@ function ProjectCard({ project }: { project: Project }) {
                 <PlaceholderTag />
               </span>
             ) : (
-              <Button key={l.label} href={l.href} variant="secondary" icon="up-right">
+              <Button
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                icon="up-right"
+              >
                 {l.label}
               </Button>
             ),

@@ -208,8 +208,7 @@ export const projects: Project[] = [
     stack: ["Cloudflare Workers", "JavaScript", "Web Crypto API", "HTML & CSS"],
     links: [
       { label: "Play it live", href: "https://daily.playguess.workers.dev" },
-      // PLACEHOLDER: add the repository URL when it is published.
-      { label: "Source code", href: "#", placeholder: true },
+      { label: "Source code", href: "https://github.com/jiteshsilhi/guess-games" },
     ],
   },
 ];
