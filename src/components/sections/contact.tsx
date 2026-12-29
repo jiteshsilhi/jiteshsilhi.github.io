@@ -10,7 +10,7 @@ export function Contact() {
       <Reveal>
         <a
           href={`mailto:${site.email}`}
-          className="group inline-block break-all text-[clamp(1.5rem,4.2vw,3.25rem)] font-medium leading-tight tracking-[-0.04em] text-fg"
+          className="group inline-block break-all text-[clamp(1.5rem,3.4vw,2.75rem)] font-medium leading-tight tracking-[-0.04em] text-fg"
         >
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-500 ease-out-expo group-hover:bg-[length:100%_2px]">
             {site.email}
@@ -21,7 +21,7 @@ export function Contact() {
         </div>
       </Reveal>
 
-      <ul className="mt-20 border-t border-line">
+      <ul className="mt-16 border-t border-line">
         {contact.links.map((link, i) => (
           <li key={link.label}>
             <Reveal delay={0.05 * i}>

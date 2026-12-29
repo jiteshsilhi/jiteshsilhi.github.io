@@ -8,7 +8,7 @@ export function About() {
     <Section id="about" index="01" label="About" title={about.title}>
       <div className="max-w-[60ch] space-y-6">
         <Reveal>
-          <p className="text-lead text-fg">{first}</p>
+          <p className="text-intro text-fg">{first}</p>
         </Reveal>
         {rest.map((p, i) => (
           <Reveal key={i} delay={0.05 * (i + 1)}>

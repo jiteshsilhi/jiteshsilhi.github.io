@@ -13,17 +13,17 @@ export function TechStack() {
       <dl className="border-t border-line">
         {stack.map((group, i) => (
           <Reveal key={group.label} delay={0.04 * i}>
-            <div className="grid gap-x-8 gap-y-3 border-b border-line py-7 md:grid-cols-[13rem_1fr] md:items-baseline">
+            <div className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-[11rem_1fr] md:items-baseline">
               <dt className="font-mono text-label uppercase text-faint">{group.label}</dt>
               <dd>
-                <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+                <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5">
                   {group.items.map((item) => (
                     <li
                       key={item.name}
                       className={
                         item.primary
-                          ? "text-[clamp(1.25rem,2.2vw,1.625rem)] font-medium tracking-[-0.03em] text-fg"
-                          : "text-[clamp(1.125rem,2vw,1.375rem)] tracking-[-0.025em] text-muted"
+                          ? "text-[1rem] font-medium tracking-[-0.02em] text-fg md:text-[1.0625rem]"
+                          : "text-[0.9375rem] tracking-[-0.015em] text-muted md:text-[1rem]"
                       }
                     >
                       {item.name}

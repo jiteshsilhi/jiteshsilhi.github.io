@@ -63,11 +63,13 @@
   --text-display: clamp(4rem, min(24vw, 23svh), 17rem);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.06em;
-  --text-title: clamp(1.875rem, 4.4vw, 3.5rem);
-  --text-title--line-height: 1.04;
+  --text-title: clamp(1.75rem, 3.1vw, 2.75rem);
+  --text-title--line-height: 1.08;
   --text-title--letter-spacing: -0.035em;
   --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
   --text-lead--line-height: 1.55;
+  --text-intro: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-intro--line-height: 1.6;
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
   --text-label--letter-spacing: 0.08em;

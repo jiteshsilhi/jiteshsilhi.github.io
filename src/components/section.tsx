@@ -16,7 +16,7 @@ type SectionProps = {
 export function Section({ id, index, label, title, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-line">
-      <div className="container-fluid grid gap-x-8 gap-y-10 py-28 md:grid-cols-12 md:py-40">
+      <div className="container-fluid grid gap-x-8 gap-y-10 py-24 md:grid-cols-12 md:py-32">
         <div className="md:col-span-3">
           <p className="font-mono text-label uppercase text-faint md:sticky md:top-28">
             <span aria-hidden className="text-accent">
@@ -37,7 +37,7 @@ export function Section({ id, index, label, title, children }: SectionProps) {
               {title}
             </h2>
           </Reveal>
-          <div className="mt-14 md:mt-20">{children}</div>
+          <div className="mt-12 md:mt-16">{children}</div>
         </div>
       </div>
     </section>

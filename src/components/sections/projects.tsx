@@ -7,7 +7,7 @@ import { Section } from "../section";
 /** Five bars echoing the game's hint ladder; they fill in sequence on hover. */
 function HintLadder() {
   return (
-    <span aria-hidden className="flex items-center gap-1.5">
+    <span aria-hidden className="hidden items-center gap-1.5 sm:flex">
       {[0, 1, 2, 3, 4].map((i) => (
         <span key={i} className="relative h-[0.1875rem] w-6 overflow-hidden rounded-full bg-line-strong">
           <span
@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: Project }) {
   const others = project.links.filter((l) => l !== live);
 
   return (
-    <article className="group/card rounded-xl border border-line p-6 transition-colors duration-300 hover:border-line-strong hover:bg-raised md:p-12">
+    <article className="group/card rounded-xl border border-line p-6 transition-colors duration-300 hover:border-line-strong hover:bg-raised md:p-9">
       <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-label uppercase text-faint">
         <p className="flex items-center gap-3">
           <span className="text-accent">{project.index}</span>
@@ -52,7 +52,7 @@ function ProjectCard({ project }: { project: Project }) {
         <HintLadder />
       </div>
 
-      <h3 className="mt-10 text-[clamp(2.25rem,5.5vw,4.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-fg">
+      <h3 className="mt-6 text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-fg">
         {live ? (
           <a
             href={live.href}
@@ -69,15 +69,17 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </h3>
 
-      <p className="mt-6 max-w-[52ch] text-lead text-muted">{project.summary}</p>
+      <p className="mt-4 max-w-[56ch] text-[1rem] leading-relaxed text-muted md:text-[1.0625rem]">
+        {project.summary}
+      </p>
 
-      <dl className="mt-12 grid grid-cols-1 border-t border-line sm:grid-cols-3">
+      <dl className="mt-8 grid grid-cols-1 border-t border-line sm:grid-cols-3">
         {project.figures.map((f, i) => (
           <div
             key={f.label}
-            className={`flex flex-col py-5 sm:pr-4 ${i > 0 ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}
+            className={`flex flex-col py-4 sm:pr-4 ${i > 0 ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}
           >
-            <dd className="tabular order-1 text-[clamp(1.75rem,3.2vw,2.5rem)] font-medium leading-none tracking-[-0.04em] text-fg">
+            <dd className="tabular order-1 text-[1.375rem] font-medium leading-none tracking-[-0.04em] text-fg md:text-[1.5rem]">
               {f.value}
             </dd>
             <dt className="order-2 mt-2 text-[0.8125rem] text-faint">{f.label}</dt>
@@ -85,16 +87,7 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </dl>
 
-      <ul className="mt-6 grid gap-x-12 gap-y-8 border-t border-line pt-10 md:grid-cols-2">
-        {project.highlights.map((h) => (
-          <li key={h.title}>
-            <h4 className="text-[1rem] font-medium tracking-[-0.02em] text-fg">{h.title}</h4>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{h.body}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-12 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+      <div className="mt-2 flex flex-col gap-5 border-t border-line pt-6 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
         <ul
           aria-label="Technologies"
           className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-label uppercase text-faint"
@@ -122,7 +115,7 @@ function ProjectCard({ project }: { project: Project }) {
               <span
                 key={l.label}
                 aria-disabled="true"
-                className="inline-flex h-12 items-center rounded-md border border-dashed border-line-strong px-5 text-[0.9375rem] text-faint"
+                className="inline-flex h-11 items-center whitespace-nowrap rounded-md border border-dashed border-line-strong px-5 text-[0.9375rem] text-faint"
               >
                 {l.label}
                 <PlaceholderTag />
@@ -155,7 +148,7 @@ export function Projects() {
         ))}
         {/* PLACEHOLDER: add further projects to `projects` in src/data/site.ts */}
         <Reveal>
-          <div className="flex items-center justify-between rounded-xl border border-dashed border-line-strong px-6 py-6 text-[0.9375rem] text-faint md:px-12">
+          <div className="flex items-center justify-between rounded-xl border border-dashed border-line-strong px-6 py-5 text-[0.9375rem] text-faint md:px-9">
             <p>
               More on the way
               <PlaceholderTag />
